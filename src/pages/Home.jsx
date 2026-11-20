@@ -81,8 +81,9 @@ export default function Home() {
 
           <p className="mt-4 break-words text-base leading-8 text-slate-300 sm:text-lg">
             Alongside engineering, I build full stack web applications — React and
-            Next.js front ends, Node.js APIs, databases, and online payment systems —
-            and I currently lead the backend team at CodeExa.
+            Next.js front ends, Node.js APIs, databases, and online payment systems.
+            I currently work as a web developer at Abyar (Kuwait), lead the backend
+            team at CodeExa, and I am the founder of MORVEX and ROBOVANCE Academy.
           </p>
 
           <div className="mt-6 space-y-3 text-base leading-7 text-slate-300 sm:text-lg">
@@ -90,6 +91,8 @@ export default function Home() {
             <p>💡 Passionate about robotics & embedded systems</p>
             <p>⚙️ PLC & Automation Experience</p>
             <p>💻 3 years freelance embedded & robotics · 1.5 years full stack</p>
+            <p>🌐 Web Developer at Abyar, Kuwait</p>
+            <p>🏢 Founder of MORVEX & ROBOVANCE Academy</p>
             <p>👥 Backend Team Leader at CodeExa</p>
             <p>📍 Based in Cairo, Egypt</p>
           </div>

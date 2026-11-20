@@ -68,7 +68,7 @@ export default function About() {
 
         {/* ABOUT TEXT */}
 <p className="text-slate-300 leading-7 sm:leading-8 text-sm sm:text-base">
-  I am a Mechatronics Engineering student with strong hands-on experience in
+  I am a Mechatronics Engineering graduate with strong hands-on experience in
   <span className="mx-1 font-bold text-cyan-300">Embedded Systems</span>,
   <span className="mx-1 font-bold text-cyan-300">Automation</span>, and
   <span className="mx-1 font-bold text-cyan-300">Robotics</span>.
@@ -87,9 +87,19 @@ export default function About() {
   on embedded systems and robotics projects, and
   <span className="mx-1 font-bold text-cyan-300">1.5 years as a Full Stack Developer</span>
   building complete web applications with React, Next.js, Node.js and online payment
-  integration. I am currently the
+  integration. I currently work as a
+  <span className="mx-1 font-bold text-cyan-300">Web Developer at Abyar</span>
+  (a Kuwaiti company), building WordPress and full-stack web projects, and I am the
   <span className="mx-1 font-bold text-cyan-300">Backend Team Leader at CodeExa</span>,
   where I own the API architecture and lead the backend team.
+
+  <br /><br />
+
+  I am also the founder of
+  <a href="https://morvix.dev-morvix.workers.dev/en" target="_blank" rel="noopener noreferrer" className="mx-1 font-bold text-cyan-300 underline-offset-4 hover:underline">MORVEX</a>,
+  a multidisciplinary engineering and technology company, and of
+  <a href="https://simu-vision-core.lovable.app/" target="_blank" rel="noopener noreferrer" className="mx-1 font-bold text-cyan-300 underline-offset-4 hover:underline">ROBOVANCE Academy</a>,
+  an engineering academy that trains future robotics engineers.
 
   <br /><br />
 

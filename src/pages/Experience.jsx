@@ -16,9 +16,67 @@ import {
   FaUsers,
   FaLaptopCode,
   FaRobot,
+  FaGlobe,
+  FaRocket,
+  FaChalkboardTeacher,
 } from "react-icons/fa";
 
 const timeline = [
+  {
+    type: "Current Role",
+    badgeColor: "bg-sky-400",
+    icon: <FaGlobe />,
+    title: "Web Developer (WordPress & Full-Stack)",
+    company: "Abyar — Kuwait",
+    location: "Kuwait · Remote",
+    date: "2026 - Present",
+    desc: "Building and maintaining web projects for Abyar, a Kuwaiti company — WordPress pages and landing pages built with Elementor, plus full-stack features with Next.js and Node.js, coordinated remotely with the Kuwait-based team.",
+    skills: ["WordPress", "Elementor", "Landing Pages", "Next.js", "Node.js"],
+    achievements: [
+      "Build, edit and publish WordPress pages with Elementor",
+      "Keep website content and pages up to date",
+      "Develop full-stack web features with Next.js and Node.js",
+      "Coordinate requirements and delivery remotely with the team",
+    ],
+  },
+  {
+    type: "Founder",
+    badgeColor: "bg-amber-400",
+    icon: <FaRocket />,
+    title: "Founder",
+    company: "MORVEX",
+    location: "Cairo, Egypt",
+    date: "Jun 2026 - Present",
+    desc: "Founded MORVEX, a multidisciplinary engineering and technology company that brings software, AI, embedded systems, robotics, IoT and industrial automation together to turn complex ideas into working products.",
+    skills: ["Software", "AI", "Embedded Systems", "Robotics", "IoT", "Automation"],
+    achievements: [
+      "Set the company's vision, services and engineering process",
+      "Lead technical strategy, product development and system integration",
+      "Coordinate the team from idea to deployment and support",
+      "Launched the MORVEX brand and website",
+    ],
+    link: "https://morvix.dev-morvix.workers.dev/en",
+    linkLabel: "Visit MORVEX",
+  },
+  {
+    type: "Founder",
+    badgeColor: "bg-rose-400",
+    icon: <FaChalkboardTeacher />,
+    title: "Founder & CEO",
+    company: "ROBOVANCE Academy",
+    location: "Cairo, Egypt",
+    date: "Apr 2026 - Present",
+    desc: "Founded ROBOVANCE, an engineering academy that prepares future robotics engineers through a 9-month, 7-level diploma covering embedded systems, industrial and medical robotics, AI, computer vision, control systems and ROS2 — built on real hardware and project-based learning.",
+    skills: ["Robotics", "Embedded Systems", "AI & Computer Vision", "ROS2", "Curriculum Design"],
+    achievements: [
+      "Designed a 9-month, 7-level robotics engineering diploma",
+      "Built a project-based program with 25+ engineering projects",
+      "Run small live cohorts with a 1:7 mentor ratio",
+      "Lead program development, content planning and operations",
+    ],
+    link: "https://simu-vision-core.lovable.app/",
+    linkLabel: "Visit ROBOVANCE",
+  },
   {
     type: "Team Leadership",
     badgeColor: "bg-indigo-400",
@@ -326,6 +384,18 @@ function ExperienceCard({ item }) {
           ))}
         </ul>
       </div>
+
+      {item.link && (
+        <a
+          href={item.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 font-black text-slate-950 transition hover:bg-cyan-300 active:scale-95"
+        >
+          {item.linkLabel || "Visit Website"}
+          <FaExternalLinkAlt />
+        </a>
+      )}
     </div>
   );
 }
@@ -341,9 +411,9 @@ export default function Experience() {
         <div className="mx-auto mt-3 h-[4px] w-20 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400"></div>
 
         <p className="mx-auto mt-5 max-w-3xl text-slate-400">
-          Mechatronics Engineer and Full Stack Developer — 3 years of freelance embedded systems
-          and robotics, 1.5 years building full stack web applications, and currently leading the
-          backend team at CodeExa.
+          Mechatronics Engineer and Full Stack Developer — currently a web developer at Abyar
+          (Kuwait), founder of MORVEX and ROBOVANCE Academy, and leading the backend team at
+          CodeExa, with 3 years of freelance embedded systems and robotics work.
         </p>
       </div>
 
@@ -355,7 +425,7 @@ export default function Experience() {
             const isLeft = index % 2 === 0;
 
             return (
-              <div key={item.title} className="relative grid items-start md:grid-cols-2">
+              <div key={`${item.title}-${item.company}`} className="relative grid items-start md:grid-cols-2">
                 <div className="absolute left-1/2 top-10 z-20 hidden h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full bg-slate-950 shadow-xl md:flex">
                   <div className={`h-7 w-7 rounded-full ${item.badgeColor}`}></div>
                 </div>
