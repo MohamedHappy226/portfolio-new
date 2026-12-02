@@ -112,7 +112,7 @@ const handleSubmit = (e) => {
             </h3>
             <p className="mt-2 font-bold text-white">Mohamed Saeed</p>
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/in/mohamed-saeed-993064418"
               target="_blank"
               rel="noreferrer"
               className="mt-2 inline-flex items-center justify-center text-white hover:text-blue-400"

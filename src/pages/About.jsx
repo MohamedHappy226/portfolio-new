@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import resume from "../assets/resume.pdf";
 import {
   FaMapMarkerAlt,
   FaPhone,
@@ -57,6 +58,12 @@ export default function About() {
             <span className="text-slate-400">
               Backend Team Leader @ CodeExa
             </span>
+
+            <span>|</span>
+
+            <span className="text-slate-400">
+              Founder @ MORVEX &amp; ROBOVANCE
+            </span>
           </div>
 
         </div>
@@ -103,6 +110,13 @@ export default function About() {
 
   <br /><br />
 
+  On the AI side, I build complete AI agents end to end and use
+  <span className="mx-1 font-bold text-cyan-300">Claude Code and Codex</span>
+  every day to build, test and review code. I have also taught as a technical
+  lecturer at GUC, CUE and AASTMT, and worked in B2B sales with Gulf clients.
+
+  <br /><br />
+
   I am passionate about continuous learning and innovation, especially in
   combining engineering with AI to create smart and impactful systems.
   I enjoy working on challenging projects that push my technical and
@@ -120,13 +134,13 @@ export default function About() {
             <FaPhone /> +20 115-2371-851
           </div>
 
-          <div className="flex items-center gap-3 text-slate-300">
-            <FaEnvelope /> mohamedsaiiid1424973@gmail.com
-          </div>
+          <a href="mailto:mohamedsaiiid1421973@gmail.com" className="flex items-center gap-3 break-all text-slate-300 hover:text-cyan-300">
+            <FaEnvelope className="shrink-0" /> mohamedsaiiid1421973@gmail.com
+          </a>
 
-          <div className="flex items-center gap-3 text-cyan-300 cursor-pointer hover:underline">
+          <a href={resume} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-cyan-300 hover:underline">
             📄 View Resume
-          </div>
+          </a>
 
         </div>
 
@@ -144,11 +158,11 @@ export default function About() {
           </h3>
 
           <p className="text-slate-400">
-            Faculty of Engineering – Mechatronics
+            Bachelor of Technology – Mechatronics Technology
           </p>
 
           <p className="mt-2 text-slate-400">
-            GPA: 3.5 • Expected Graduation: 2026
+            GPA: 3.68 / 4.0 (Excellent) • Graduated: June 2026
           </p>
         </div>
 
@@ -162,19 +176,19 @@ export default function About() {
 
         <div className="flex gap-4">
 
-          <a className="rounded-full bg-white/10 p-4 hover:bg-cyan-400 hover:text-black transition">
+          <a href="https://www.facebook.com/share/1KSsKmCETp/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="rounded-full bg-white/10 p-4 hover:bg-cyan-400 hover:text-black transition">
             <FaFacebookF />
           </a>
 
-          <a className="rounded-full bg-white/10 p-4 hover:bg-cyan-400 hover:text-black transition">
+          <a href="https://www.linkedin.com/in/mohamed-saeed-993064418" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="rounded-full bg-white/10 p-4 hover:bg-cyan-400 hover:text-black transition">
             <FaLinkedinIn />
           </a>
 
-          <a className="rounded-full bg-white/10 p-4 hover:bg-cyan-400 hover:text-black transition">
+          <a href="https://www.instagram.com/mohamedhappy226?igsh=cnJ5cDRvbGNpNmxk" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="rounded-full bg-white/10 p-4 hover:bg-cyan-400 hover:text-black transition">
             <FaInstagram />
           </a>
 
-          <a className="rounded-full bg-white/10 p-4 hover:bg-cyan-400 hover:text-black transition">
+          <a href="https://github.com/MohamedHappy226" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="rounded-full bg-white/10 p-4 hover:bg-cyan-400 hover:text-black transition">
             <FaGithub />
           </a>
 

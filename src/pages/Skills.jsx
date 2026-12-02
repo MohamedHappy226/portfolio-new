@@ -11,6 +11,7 @@ import {
   FaServer,
   FaUsers,
   FaEye,
+  FaProjectDiagram,
 } from "react-icons/fa";
 import {
   SiArduino,
@@ -26,6 +27,11 @@ import {
   SiPostgresql,
   SiStripe,
   SiPytorch,
+  SiClaude,
+  SiOpenai,
+  SiElevenlabs,
+  SiWordpress,
+  SiTypescript,
 } from "react-icons/si";
 
 const skills = [
@@ -238,6 +244,55 @@ const skills = [
   level: "Advanced",
   category: "Engineering",
   desc: "Leading a backend team, running code reviews, planning and delivering tasks.",
+},
+{
+  name: "AI Agents",
+  icon: <FaRobot />,
+  level: "Advanced",
+  category: "AI",
+  desc: "Building complete AI agents end to end, from agent logic to API integrations and deployment.",
+},
+{
+  name: "Claude Code",
+  icon: <SiClaude />,
+  level: "Advanced",
+  category: "AI",
+  desc: "Daily AI-assisted development: building features, writing tests, debugging and code review.",
+},
+{
+  name: "OpenAI Codex",
+  icon: <SiOpenai />,
+  level: "Advanced",
+  category: "AI",
+  desc: "Using Codex to scaffold features, run tests and review code alongside Claude Code.",
+},
+{
+  name: "ElevenLabs",
+  icon: <SiElevenlabs />,
+  level: "Intermediate",
+  category: "AI",
+  desc: "Voice AI: text-to-speech and voice features for AI agents.",
+},
+{
+  name: "n8n & Make",
+  icon: <FaProjectDiagram />,
+  level: "Intermediate",
+  category: "Tools",
+  desc: "Workflow automations that connect apps, APIs and webhooks.",
+},
+{
+  name: "WordPress & Elementor",
+  icon: <SiWordpress />,
+  level: "Advanced",
+  category: "Frontend",
+  desc: "Building and updating websites and landing pages with Elementor, plus WooCommerce stores.",
+},
+{
+  name: "TypeScript",
+  icon: <SiTypescript />,
+  level: "Intermediate",
+  category: "Frontend",
+  desc: "Typed React and Next.js code for safer, easier-to-maintain front ends.",
 },
 
 ];

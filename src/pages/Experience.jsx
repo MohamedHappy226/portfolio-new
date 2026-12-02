@@ -19,6 +19,7 @@ import {
   FaGlobe,
   FaRocket,
   FaChalkboardTeacher,
+  FaTrain,
 } from "react-icons/fa";
 
 const timeline = [
@@ -29,7 +30,7 @@ const timeline = [
     title: "Web Developer (WordPress & Full-Stack)",
     company: "Abyar — Kuwait",
     location: "Kuwait · Remote",
-    date: "2026 - Present",
+    date: "Jul 2026 - Present",
     desc: "Building and maintaining web projects for Abyar, a Kuwaiti company — WordPress pages and landing pages built with Elementor, plus full-stack features with Next.js and Node.js, coordinated remotely with the Kuwait-based team.",
     skills: ["WordPress", "Elementor", "Landing Pages", "Next.js", "Node.js"],
     achievements: [
@@ -102,13 +103,14 @@ const timeline = [
     company: "CodeExa & Freelance",
     location: "Cairo, Egypt",
     date: "2025 - Present · 1.5 Years",
-    desc: "Building complete web applications end to end — React and Next.js front ends, Node.js REST APIs, relational database design, authentication, and online payment integration.",
-    skills: ["React", "Next.js", "Node.js", "Prisma", "PostgreSQL", "Tailwind CSS", "Stripe"],
+    desc: "Building complete web applications and AI agents end to end — React and Next.js front ends, Node.js REST APIs, relational database design, authentication, online payment integration, and AI agents, using Claude Code and Codex to build, test and review code.",
+    skills: ["React", "Next.js", "Node.js", "Prisma", "PostgreSQL", "Tailwind CSS", "Stripe", "AI Agents", "Claude Code", "Codex"],
     achievements: [
       "Delivered full stack e-commerce platforms end to end",
       "Integrated secure online payment and checkout flows",
+      "Built complete AI agents from agent logic to deployment",
       "Designed relational schemas and REST APIs",
-      "Built responsive interfaces with React and Tailwind",
+      "Use Claude Code and Codex to build, test and review code",
     ],
   },
   {
@@ -126,6 +128,38 @@ const timeline = [
       "Built firmware for Arduino and ESP32 based systems",
       "Designed and simulated circuits before hardware build",
       "Handled clients end to end from requirements to delivery",
+    ],
+  },
+  {
+    type: "Internship",
+    badgeColor: "bg-lime-400",
+    icon: <FaTrain />,
+    title: "Tech4Rail Technical Training Program",
+    company: "Siemens Mobility",
+    location: "Cairo, Egypt",
+    date: "2026",
+    desc: "Selected for Siemens Mobility's Tech4Rail technical program, gaining practical exposure to industrial engineering, automation and real-world engineering systems in a professional industrial environment.",
+    skills: ["Industrial Engineering", "Automation", "Engineering Workflows"],
+    achievements: [
+      "Selected for Siemens' technical training program",
+      "Learned professional engineering workflows",
+      "Applied academic knowledge to real engineering problems",
+    ],
+  },
+  {
+    type: "Teaching",
+    badgeColor: "bg-fuchsia-400",
+    icon: <FaChalkboardTeacher />,
+    title: "Technical Lecturer / Instructor",
+    company: "GUC · Canadian University in Egypt (CUE) · AASTMT",
+    location: "Cairo, Egypt",
+    date: "2025 - 2026",
+    desc: "Delivered technical lectures and hands-on training to university students at the German University in Cairo, the Canadian University in Egypt and the Arab Academy for Science, Technology & Maritime Transport.",
+    skills: ["Teaching", "Technical Lectures", "Hands-on Training", "Presentation"],
+    achievements: [
+      "Lectured at three universities",
+      "Linked engineering theory to practical applications",
+      "Ran hands-on training sessions for students",
     ],
   },
   {

@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 
 const roles = [
   "Mechatronics Engineer",
-  "Embedded Systems Engineer",
-  "Automation Engineer",
-  "Robotics Developer",
   "Full Stack Developer",
-  "Backend Team Leader"
+  "AI Agents Developer",
+  "Embedded Systems Engineer",
+  "Backend Team Leader",
+  "Robotics Developer",
+  "Founder @ MORVEX",
 ];
 
 export default function TypingTitle() {

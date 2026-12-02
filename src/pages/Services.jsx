@@ -118,6 +118,19 @@ const services = [
     ],
   },
   {
+    icon: <FaRobot />,
+    title: "AI Agents & Automation",
+    desc: "Building complete AI agents end to end, from the agent logic to API integrations, workflow automation and deployment.",
+    tech: ["AI Agents", "Claude Code", "Codex", "n8n / Make"],
+    features: [
+      "Custom AI agents for business tasks",
+      "API and webhook integrations",
+      "Workflow automation with n8n / Make",
+      "Voice AI with ElevenLabs",
+      "Testing and deployment",
+    ],
+  },
+  {
     icon: <FaShoppingBag />,
     title: "WooCommerce Store Design",
     desc: "Redesigning Arabic WooCommerce stores into fast, mobile-first shopping experiences that match the brand and target market.",

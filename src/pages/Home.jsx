@@ -6,27 +6,28 @@ import TypingTitle from "../components/TypingTitle";
 
 export default function Home() {
   const highlights = [
+    "Full Stack Development",
     "Embedded Systems",
+    "AI Agents & Automation",
     "Robotics",
-    "Automation",
-    "PLC Programming",
+    "Backend & APIs",
+    "PLC & Automation",
+    "WordPress",
     "IoT",
     "Mechanical Design",
-    "Full Stack Development",
-    "Backend & APIs",
     "AI / Computer Vision",
   ];
 
   const skills = [
-    "Arduino",
-    "PLC",
-    "Robotics",
-    "SolidWorks",
-    "C++",
     "React",
     "Next.js",
     "Node.js",
+    "Claude Code",
     "Python",
+    "Arduino",
+    "PLC",
+    "SolidWorks",
+    "C++",
   ];
 
   return (
@@ -44,7 +45,7 @@ export default function Home() {
 
         <h1 className="mb-4 break-words text-4xl font-black italic leading-tight tracking-wide sm:text-5xl lg:text-6xl">
           <span className="bg-gradient-to-r from-cyan-300 via-emerald-300 to-pink-400 bg-clip-text text-transparent">
-            Mohamed Saied
+            Mohamed Saeed
           </span>
         </h1>
 
@@ -91,6 +92,7 @@ export default function Home() {
             <p>💡 Passionate about robotics & embedded systems</p>
             <p>⚙️ PLC & Automation Experience</p>
             <p>💻 3 years freelance embedded & robotics · 1.5 years full stack</p>
+            <p>🤖 Building complete AI agents with Claude Code & Codex</p>
             <p>🌐 Web Developer at Abyar, Kuwait</p>
             <p>🏢 Founder of MORVEX & ROBOVANCE Academy</p>
             <p>👥 Backend Team Leader at CodeExa</p>
@@ -114,7 +116,7 @@ export default function Home() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             href={resume}
-            download
+            download="Mohamed Saeed - CV.pdf"
             className="flex items-center justify-center gap-2 rounded-xl border border-white/30 px-6 py-3 font-semibold text-white shadow-lg backdrop-blur-md"
           >
             <FaDownload />
