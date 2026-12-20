@@ -2,19 +2,47 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mohamed Saeed | Mechatronics Engineer & Full-Stack Developer</title>
+    <meta name="description" content="Mohamed Saeed — Mechatronics Engineer and Full-Stack Developer in Cairo. Embedded systems, robotics, PLC automation and SolidWorks, plus React / Next.js, Node.js APIs, AI agents and computer vision." />
+    <meta name="theme-color" content="#06090d" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href="https://portfolio-new-peach-iota.vercel.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mohamed Saeed | Mechatronics Engineer & Full-Stack Developer" />
+    <meta property="og:description" content="Machines, controllers and the software around them: embedded systems, robotics, automation, full-stack web apps and AI agents." />
+    <meta property="og:url" content="https://portfolio-new-peach-iota.vercel.app/" />
+    <meta name="twitter:card" content="summary" />
 
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" href="/favicon.ico" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mohamed Saeed | Portfolio</title>
-    <meta name="description" content="Mohamed Saeed — Mechatronics Engineer and Full-Stack Developer. Embedded systems, robotics, PLC automation and SolidWorks, plus React / Next.js, Node.js, AI agents and automation." />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+
+    <script>
+      // Apply the saved theme before the first paint, so the page never flashes the wrong colours.
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || (!t && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+            document.documentElement.dataset.theme = 'light';
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f3f7f8');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
 
   <body>
+    <noscript>This site needs JavaScript. You can reach Mohamed at mohamedsaiiid1421973@gmail.com.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

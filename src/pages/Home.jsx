@@ -1,176 +1,250 @@
-import { motion } from "framer-motion";
-import { FaDownload, FaFolderOpen, FaPaperPlane } from "react-icons/fa";
-import resume from "../assets/resume.pdf";
-import profile from "../images/profile.jpg";
-import TypingTitle from "../components/TypingTitle";
+import { useEffect } from 'react';
+import { FiArrowDown, FiArrowUpRight, FiDownload, FiMapPin } from 'react-icons/fi';
+import { FaFacebookF, FaGithub, FaInstagram, FaLinkedinIn } from 'react-icons/fa';
+import { CircuitBg, Clock, CountUp, NumHead, SectionRail, Typed } from '../components/fx';
+import Cnc3D from '../components/Cnc3D';
+import { Scope, Terminal } from '../components/Lab';
+import { ArchStrip, Certificates, CncJob, Contact, Experience, Pinout, ProjectGrid, Services } from '../components/Sections';
+import { goTo, useReveal } from '../lib/dom';
+import { education, highlights, links, person, profileImg, projects, resume, roles, sections, socials, stats } from '../data/profile';
 
-export default function Home() {
-  const highlights = [
-    "Full Stack Development",
-    "Embedded Systems",
-    "AI Agents & Automation",
-    "Robotics",
-    "Backend & APIs",
-    "PLC & Automation",
-    "WordPress",
-    "IoT",
-    "Mechanical Design",
-    "AI / Computer Vision",
-  ];
+const SOCIAL_ICON = { linkedin: FaLinkedinIn, github: FaGithub, facebook: FaFacebookF, instagram: FaInstagram };
 
-  const skills = [
-    "React",
-    "Next.js",
-    "Node.js",
-    "Claude Code",
-    "Python",
-    "Arduino",
-    "PLC",
-    "SolidWorks",
-    "C++",
-  ];
+export default function Home({ section }) {
+  useReveal();
+
+  // Old page URLs (/about, /projects …) open the one-page site at that section.
+  useEffect(() => {
+    const id = section || window.location.hash.slice(1);
+    if (!id) return;
+    let live = true;
+    const jump = () => live && document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    const t = window.setTimeout(jump, 80);
+    // web fonts can change text heights after the first jump, so line up again once they load
+    document.fonts?.ready.then(() => window.setTimeout(jump, 30));
+    return () => {
+      live = false;
+      window.clearTimeout(t);
+    };
+  }, [section]);
+
+  useEffect(() => {
+    // timeline dots light up as each entry is revealed
+    const items = document.querySelectorAll('.timeline__item');
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('is-lit')), { rootMargin: '0px 0px -35% 0px' });
+    items.forEach((x) => io.observe(x));
+    return () => io.disconnect();
+  });
+
+  const example = projects.find((p) => p.id === 'market-vision');
 
   return (
-   <main className="mx-auto flex min-h-[calc(100vh-80px)] w-full max-w-7xl flex-col-reverse items-center gap-10 px-4 py-6 sm:px-6 lg:grid lg:grid-cols-2 lg:px-8 lg:py-16">
-      <motion.section
-        initial={{ opacity: 0, x: -80 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="w-full min-w-0"
-      >
-        <div className="mb-6 inline-flex max-w-full rounded-full bg-white/10 px-4 py-3 text-sm font-bold shadow-xl backdrop-blur sm:px-5">
-          👋 Welcome to my portfolio
-        </div>
+    <main id="top">
+      <SectionRail items={sections} />
 
-        <h1 className="mb-4 break-words text-4xl font-black italic leading-tight tracking-wide sm:text-5xl lg:text-6xl">
-          <span className="bg-gradient-to-r from-cyan-300 via-emerald-300 to-pink-400 bg-clip-text text-transparent">
-            Mohamed Saeed
-          </span>
-        </h1>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="mb-8 min-w-0"
-        >
-          <TypingTitle />
-        </motion.div>
-
-        <div className="mb-8 w-full max-w-full border-l-4 border-cyan-400 pl-4 sm:pl-7">
-          <p className="text-base leading-8 text-slate-200 sm:text-lg">
-            I am a Mechatronics Engineer and Full Stack Developer with hands-on experience in:
-          </p>
-
-          <div className="mt-4 flex w-full flex-wrap gap-2">
-            {highlights.map((item) => (
-              <span
-                key={item}
-                className="rounded-xl border border-cyan-400/20 bg-cyan-400/10 px-3 py-2 text-sm font-bold text-cyan-200 sm:text-base"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-
-          <p className="mt-5 break-words text-base leading-8 text-slate-300 sm:text-lg">
-            I enjoy building practical projects that connect hardware, software,
-            sensors, actuators, and control systems to create real engineering
-            solutions.
-          </p>
-
-          <p className="mt-4 break-words text-base leading-8 text-slate-300 sm:text-lg">
-            Alongside engineering, I build full stack web applications — React and
-            Next.js front ends, Node.js APIs, databases, and online payment systems.
-            I currently work as a web developer at Abyar (Kuwait), lead the backend
-            team at CodeExa, and I am the founder of MORVEX and ROBOVANCE Academy.
-          </p>
-
-          <div className="mt-6 space-y-3 text-base leading-7 text-slate-300 sm:text-lg">
-            <p>🚀 Turning ideas into real projects</p>
-            <p>💡 Passionate about robotics & embedded systems</p>
-            <p>⚙️ PLC & Automation Experience</p>
-            <p>💻 3 years freelance embedded & robotics · 1.5 years full stack</p>
-            <p>🤖 Building complete AI agents with Claude Code & Codex</p>
-            <p>🌐 Web Developer at Abyar, Kuwait</p>
-            <p>🏢 Founder of MORVEX & ROBOVANCE Academy</p>
-            <p>👥 Backend Team Leader at CodeExa</p>
-            <p>📍 Based in Cairo, Egypt</p>
-          </div>
-        </div>
-
-        <div className="mb-8 flex flex-wrap gap-3">
-          {skills.map((s) => (
-            <span
-              key={s}
-              className="rounded-full bg-white/10 px-5 py-2 text-sm font-bold shadow-lg backdrop-blur transition hover:bg-white/20"
-            >
-              {s}
+      {/* ---------- hero ---------- */}
+      <section className="hero">
+        <CircuitBg />
+        <div className="container hero__grid">
+          <div className="hero__copy">
+            <span className="pill">
+              <i /> Open to engineering &amp; software work
             </span>
+            <div>
+              <p className="hero__hello">Hi, I’m</p>
+              <h1 className="hero__name">
+                {person.first} <span className="grad-text">{person.last}</span>
+              </h1>
+            </div>
+            <p className="hero__role">
+              <Typed words={roles} label="Roles" />
+            </p>
+            <p className="hero__statement">I build machines, controllers and the software around them.</p>
+            <p className="hero__lead">Mechatronics engineer and full-stack developer: embedded systems, robotics, PLC automation and SolidWorks, plus React and Next.js apps, Node.js APIs and AI agents.</p>
+            <div className="btn-row">
+              <a
+                className="btn btn--primary"
+                href="/#projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  goTo('projects');
+                }}
+              >
+                View projects <FiArrowDown />
+              </a>
+              <a className="btn btn--ghost" href={resume} download="Mohamed Saeed - CV.pdf">
+                <FiDownload /> Download CV
+              </a>
+            </div>
+            <div className="hero__meta">
+              <Clock label="Cairo time" />
+              <div className="socials">
+                {socials.map((s) => {
+                  const Icon = SOCIAL_ICON[s.id];
+                  return (
+                    <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+                      <Icon />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+          <Cnc3D />
+        </div>
+        <a
+          className="scroll-cue"
+          href="/#about"
+          aria-label="Scroll to About"
+          onClick={(e) => {
+            e.preventDefault();
+            goTo('about');
+          }}
+        >
+          <span />
+        </a>
+      </section>
+
+      <div className="container stats-wrap">
+        <div className="stats card">
+          {stats.map((s) => (
+            <div className="stat" key={s.label}>
+              <b className="stat__value">
+                <CountUp value={s.value} />
+              </b>
+              <span>{s.label}</span>
+            </div>
           ))}
         </div>
+      </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:flex sm:flex-wrap sm:items-center">
-          <motion.a
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            href={resume}
-            download="Mohamed Saeed - CV.pdf"
-            className="flex items-center justify-center gap-2 rounded-xl border border-white/30 px-6 py-3 font-semibold text-white shadow-lg backdrop-blur-md"
-          >
-            <FaDownload />
-            Download Resume
-          </motion.a>
-
-          <a
-            href="/projects"
-            className="flex items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3 font-bold text-slate-950 shadow-lg transition hover:bg-cyan-300 hover:scale-105"
-          >
-            <FaFolderOpen />
-            View Projects
-          </a>
-
-          <a
-            href="/contact"
-            className="flex items-center justify-center gap-2 rounded-xl bg-white/10 px-6 py-3 font-semibold text-white shadow-md transition hover:bg-white/20 hover:scale-105"
-          >
-            <FaPaperPlane />
-            Let's Talk
-          </a>
+      {/* ---------- 01 about ---------- */}
+      <section className="section" id="about">
+        <div className="container about">
+          <div className="about__media reveal">
+            <img src={profileImg} alt={person.name} />
+            <span className="about__loc">
+              <FiMapPin /> {person.location}
+            </span>
+          </div>
+          <div className="about__copy">
+            <NumHead n={1} label="ABOUT" title="Hardware, software and the space between them" />
+            <div className="prose reveal">
+              <p>
+                I am a Mechatronics Engineering graduate with strong hands-on experience in <b>embedded systems</b>, <b>automation</b> and <b>robotics</b>. I have worked with microcontrollers such as Arduino and ESP32, developed control systems using PLC, and designed mechanical systems using SolidWorks.
+              </p>
+              <p>
+                I spent <b>3 years freelancing</b> on embedded systems and robotics projects, and <b>1.5 years as a full-stack developer</b> building complete web applications with React, Next.js, Node.js and online payments. Today I am a <b>web developer at Abyar</b> (Kuwait) and the <b>backend team leader at CodeExa</b>, where I own the API architecture.
+              </p>
+              <p>
+                I founded{' '}
+                <a href={links.morvex} target="_blank" rel="noopener noreferrer">
+                  MORVEX
+                </a>
+                , a multidisciplinary engineering and technology company, and{' '}
+                <a href={links.robovance} target="_blank" rel="noopener noreferrer">
+                  ROBOVANCE Academy
+                </a>
+                , which trains future robotics engineers. I build AI agents end to end and use Claude Code and Codex every day. I have also lectured at GUC, CUE and AASTMT and worked in B2B sales with Gulf clients.
+              </p>
+            </div>
+            <div className="chips reveal">
+              {highlights.map((h) => (
+                <span className="chip chip--accent" key={h}>
+                  {h}
+                </span>
+              ))}
+            </div>
+            <div className="about__card card reveal">
+              <span className="kicker">Education</span>
+              <b>{education.school}</b>
+              <span>{education.degree}</span>
+              <small className="muted">{education.detail}</small>
+            </div>
+          </div>
         </div>
-      </motion.section>
+      </section>
 
-      <motion.section
-        initial={{ opacity: 0, scale: 0.85, x: 60 }}
-        animate={{ opacity: 1, scale: 1, x: 0 }}
-        transition={{ duration: 0.8 }}
-        className="flex w-full justify-center overflow-hidden"
-      >
-        <div className="relative mt-4 max-w-full">
-          <div className="absolute inset-0 rounded-full bg-cyan-400/30 blur-3xl transition"></div>
-
-          <motion.img
-            src={profile}
-            alt="profile"
-            whileHover={{ scale: 1.04, rotate: 1 }}
-            transition={{ type: "spring", stiffness: 200 }}
-            className="relative h-[260px] w-[260px] rounded-full border-[8px] border-white/10 object-cover shadow-2xl sm:h-[320px] sm:w-[320px] lg:h-[420px] lg:w-[420px] lg:border-[10px]"
-          />
-
-          <span className="absolute left-0 top-1/2 rounded-full bg-white/10 p-3 text-lg shadow-xl backdrop-blur sm:-left-6 sm:p-4 sm:text-xl">
-            💻
-          </span>
-
-          <span className="absolute right-0 top-12 rounded-full bg-white/10 p-3 text-lg shadow-xl backdrop-blur sm:-right-6 sm:top-16 sm:p-4 sm:text-xl">
-            ⚙️
-          </span>
-
-          <span className="absolute bottom-12 right-0 rounded-full bg-white/10 p-3 text-lg shadow-xl backdrop-blur sm:-right-4 sm:bottom-16 sm:p-4 sm:text-xl">
-            🤖
-          </span>
+      {/* ---------- 02 how I build ---------- */}
+      <section className="section band" id="how">
+        <div className="container">
+          <NumHead n={2} label="HOW I BUILD" title="From the sensor to the screen" lead="Most of my work follows the same chain. I can build every link in it, so the parts are designed to fit from day one." />
+          <ArchStrip />
+          <div className="how__grid">
+            <a className="example card reveal" href={example.live} target="_blank" rel="noopener noreferrer">
+              <img src={example.image} alt={example.title} loading="lazy" />
+              <span className="example__cap">
+                <small>Live demo · AI on the edge</small>
+                <b>{example.title}</b>
+                <FiArrowUpRight />
+              </span>
+            </a>
+            <CncJob />
+          </div>
         </div>
-      </motion.section>
+      </section>
+
+      {/* ---------- 03 experience ---------- */}
+      <section className="section" id="experience">
+        <div className="container">
+          <NumHead n={3} label="EXPERIENCE" title="Where I’ve worked and what I’ve led" lead="Engineering, software, teaching and sales — latest first." />
+          <Experience />
+        </div>
+      </section>
+
+      {/* ---------- 04 projects ---------- */}
+      <section className="section band" id="projects">
+        <div className="container">
+          <NumHead n={4} label="PROJECTS" title="Things I’ve built" lead="Machines, robots and circuits, alongside full-stack web apps, Arabic e-commerce stores, payment systems and AI models." />
+          <ProjectGrid />
+        </div>
+      </section>
+
+      {/* ---------- 05 services ---------- */}
+      <section className="section" id="services">
+        <div className="container">
+          <NumHead n={5} label="SERVICES" title="What I can build for you" lead="From a single controller board to a complete web platform. Open any card to see what’s included." />
+          <Services />
+        </div>
+      </section>
+
+      {/* ---------- 06 skills ---------- */}
+      <section className="section band" id="skills">
+        <div className="container">
+          <NumHead n={6} label="SKILLS" title="Skills, laid out like a pinout" lead="Pick an area on the left, then point at a pin to read what I do with it." />
+          <Pinout />
+        </div>
+      </section>
+
+      {/* ---------- 07 lab ---------- */}
+      <section className="section" id="lab">
+        <div className="container">
+          <NumHead n={7} label="LAB" title="The lab bench" lead="Two small tools running in your browser: tune a motor’s PID loop on the oscilloscope, or type commands into a serial console." />
+          <div className="lab">
+            <div className="reveal">
+              <Scope />
+            </div>
+            <div className="reveal">
+              <Terminal />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- 08 certificates ---------- */}
+      <section className="section band" id="certificates">
+        <div className="container">
+          <NumHead n={8} label="CERTIFICATES" title="Courses and certificates" lead="Each card opens the certificate itself." />
+          <Certificates />
+        </div>
+      </section>
+
+      {/* ---------- 09 contact ---------- */}
+      <section className="section" id="contact">
+        <div className="container">
+          <Contact />
+        </div>
+      </section>
     </main>
   );
 }
