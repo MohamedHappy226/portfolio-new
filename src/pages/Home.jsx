@@ -5,6 +5,7 @@ import { CircuitBg, Clock, CountUp, NumHead, SectionRail, Typed } from '../compo
 import Cnc3D from '../components/Cnc3D';
 import { Scope, Terminal } from '../components/Lab';
 import { ArchStrip, Certificates, CncJob, Contact, Experience, Pinout, ProjectGrid, Services } from '../components/Sections';
+import MorvexWork from '../components/MorvexWork';
 import { goTo, useReveal } from '../lib/dom';
 import { education, highlights, links, person, profileImg, projects, resume, roles, sections, socials, stats } from '../data/profile';
 
@@ -200,26 +201,34 @@ export default function Home({ section }) {
         </div>
       </section>
 
-      {/* ---------- 05 services ---------- */}
-      <section className="section" id="services">
+      {/* ---------- 05 MORVEX ---------- */}
+      <section className="section" id="morvex">
         <div className="container">
-          <NumHead n={5} label="SERVICES" title="What I can build for you" lead="From a single controller board to a complete web platform. Open any card to see what’s included." />
+          <NumHead n={5} label="MORVEX" title="Work from MORVEX, the company I founded" lead="Engineering and software projects from the company. Each card names who built it: MORVEX, Rana Alaa or an engineer on the team. The MORVEX projects I built myself are in the section above." />
+          <MorvexWork />
+        </div>
+      </section>
+
+      {/* ---------- 06 services ---------- */}
+      <section className="section band" id="services">
+        <div className="container">
+          <NumHead n={6} label="SERVICES" title="What I can build for you" lead="From a single controller board to a complete web platform. Open any card to see what’s included." />
           <Services />
         </div>
       </section>
 
-      {/* ---------- 06 skills ---------- */}
-      <section className="section band" id="skills">
+      {/* ---------- 07 skills ---------- */}
+      <section className="section" id="skills">
         <div className="container">
-          <NumHead n={6} label="SKILLS" title="Skills, laid out like a pinout" lead="Pick an area on the left, then point at a pin to read what I do with it." />
+          <NumHead n={7} label="SKILLS" title="Skills, laid out like a pinout" lead="Pick an area on the left, then point at a pin to read what I do with it." />
           <Pinout />
         </div>
       </section>
 
-      {/* ---------- 07 lab ---------- */}
-      <section className="section" id="lab">
+      {/* ---------- 08 lab ---------- */}
+      <section className="section band" id="lab">
         <div className="container">
-          <NumHead n={7} label="LAB" title="The lab bench" lead="Two small tools running in your browser: tune a motor’s PID loop on the oscilloscope, or type commands into a serial console." />
+          <NumHead n={8} label="LAB" title="The lab bench" lead="Two small tools running in your browser: tune a motor’s PID loop on the oscilloscope, or type commands into a serial console." />
           <div className="lab">
             <div className="reveal">
               <Scope />
@@ -231,16 +240,16 @@ export default function Home({ section }) {
         </div>
       </section>
 
-      {/* ---------- 08 certificates ---------- */}
-      <section className="section band" id="certificates">
+      {/* ---------- 09 certificates ---------- */}
+      <section className="section" id="certificates">
         <div className="container">
-          <NumHead n={8} label="CERTIFICATES" title="Courses and certificates" lead="Each card opens the certificate itself." />
+          <NumHead n={9} label="CERTIFICATES" title="Courses and certificates" lead="Each card opens the certificate itself." />
           <Certificates />
         </div>
       </section>
 
-      {/* ---------- 09 contact ---------- */}
-      <section className="section" id="contact">
+      {/* ---------- 10 contact ---------- */}
+      <section className="section band" id="contact">
         <div className="container">
           <Contact />
         </div>

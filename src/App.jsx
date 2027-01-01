@@ -6,7 +6,7 @@ import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 
 // The old multi-page URLs still work: each opens the one-page site at its section.
-const OLD = ['about', 'experience', 'projects', 'services', 'skills', 'contact'];
+const OLD = ['about', 'experience', 'projects', 'morvex', 'services', 'skills', 'contact'];
 
 export default function App() {
   return (

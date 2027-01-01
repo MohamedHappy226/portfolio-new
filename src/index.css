@@ -2571,3 +2571,62 @@ kbd {
     color 0.3s,
     border-color 0.3s !important;
 }
+
+/* ---------- MORVEX company work ---------- */
+.pcard__media--icon {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 90% at 50% 50%, rgba(34, 211, 238, 0.16), transparent),
+    #0b1316;
+}
+.pcard__media--icon svg {
+  width: 52px;
+  height: 52px;
+  color: #7ee7f7;
+  opacity: 0.85;
+}
+.pcard__note {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: rgba(5, 9, 12, 0.78);
+  color: #e6fbff;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.pcard__by {
+  display: grid;
+  gap: 3px;
+  margin-top: -4px;
+  font-size: 13.5px;
+}
+.pcard__by b,
+.pcard__by a {
+  color: var(--cyan);
+  font-weight: 700;
+}
+.pcard__by a {
+  justify-self: start;
+}
+.pcard__by a:hover {
+  text-decoration: underline;
+}
+.pcard__by svg {
+  vertical-align: -2px;
+}
+.pcard__by small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.pgrid__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+.pgrid--morvex .pcard__body {
+  display: flex;
+  flex-direction: column;
+}

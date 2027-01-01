@@ -96,8 +96,8 @@ export const timeline = [
     location: 'Kuwait · Remote',
     date: 'Jul 2026 – Present',
     desc: 'Building and maintaining web projects for Abyar, a Kuwaiti company — WordPress pages and landing pages built with Elementor, plus full-stack features with Next.js and Node.js, coordinated remotely with the Kuwait-based team.',
-    skills: ['WordPress', 'Elementor', 'Landing Pages', 'Next.js', 'Node.js'],
-    achievements: ['Build, edit and publish WordPress pages with Elementor', 'Keep website content and pages up to date', 'Develop full-stack web features with Next.js and Node.js', 'Coordinate requirements and delivery remotely with the team'],
+    skills: ['WordPress', 'WooCommerce', 'Elementor', 'PHP', 'Technical SEO', 'Next.js', 'Node.js'],
+    achievements: ['Build, edit and publish WordPress pages with Elementor', 'Turn Figma designs into bilingual Arabic and English WordPress sites', 'Run technical SEO audits and search-visibility reports for WordPress and WooCommerce sites', 'Trace product, price and stock sync problems in WooCommerce stores', 'Keep website content and pages up to date', 'Develop full-stack web features with Next.js and Node.js', 'Coordinate requirements and delivery remotely with the team'],
   },
   {
     type: 'Founder',
@@ -529,6 +529,7 @@ export const sections = [
   { id: 'how', label: 'How I build' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'morvex', label: 'MORVEX projects' },
   { id: 'services', label: 'Services' },
   { id: 'skills', label: 'Skills' },
   { id: 'lab', label: 'Lab' },

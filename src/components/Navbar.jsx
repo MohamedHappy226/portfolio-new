@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FiArrowUpRight, FiCornerDownLeft, FiDownload, FiFolder, FiHash, FiMail, FiMenu, FiMoon, FiSearch, FiSun, FiTool, FiX } from 'react-icons/fi';
 import { person, profileImg, projectCats, projects, resume, sections, services } from '../data/profile';
+import { morvexGroups, morvexProjects } from '../data/morvex';
 import { goTo } from '../lib/dom';
 
 const NAV = ['about', 'experience', 'projects', 'skills', 'lab', 'contact'];
@@ -41,6 +42,7 @@ function Search({ onClose }) {
     return [
       ...sections.map((s) => ({ group: 'Sections', icon: FiHash, title: s.label, run: () => goTo(s.id), hay: low(s.label, s.id) })),
       ...projects.map((p) => ({ group: 'Projects', icon: FiFolder, title: p.title, sub: p.tech.slice(0, 4).join(', '), run: () => window.dispatchEvent(new CustomEvent('focus-project', { detail: p.id })), hay: low(p.title, p.tag, p.tech.join(' '), p.desc, p.id.replace(/-/g, ' '), projectCats[p.cat], p.market) })),
+      ...morvexProjects.map((p) => ({ group: 'MORVEX projects', icon: FiFolder, title: p.title, sub: p.credit || morvexGroups.find((g) => g.id === p.group).credit, run: () => window.dispatchEvent(new CustomEvent('focus-morvex', { detail: p.id })), hay: low('morvex', p.title, p.tech.join(' '), p.desc, p.status, p.id.replace(/-/g, ' ')) })),
       ...services.map((s) => ({ group: 'Services', icon: FiTool, title: s.title, sub: s.tech.join(', '), run: () => goTo('services'), hay: low(s.title, s.tech.join(' '), s.features.join(' ')) })),
       { group: 'Actions', icon: FiDownload, title: 'Download my CV', run: () => window.open(resume, '_blank', 'noopener'), hay: 'cv resume download' },
       { group: 'Actions', icon: FiMail, title: 'Email me', sub: person.email, run: () => (window.location.href = `mailto:${person.email}`), hay: 'email contact mail' },
@@ -48,7 +50,7 @@ function Search({ onClose }) {
   }, []);
   const results = useMemo(() => {
     const words = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    if (!words.length) return items.filter((x) => x.group !== 'Projects').slice(0, 11).concat(items.filter((x) => x.group === 'Projects').slice(0, 5));
+    if (!words.length) return items.filter((x) => !x.group.endsWith('rojects')).slice(0, 11).concat(items.filter((x) => x.group === 'Projects').slice(0, 5));
     return items.filter((x) => words.every((w) => x.hay.includes(w))).slice(0, 30);
   }, [q, items]);
 

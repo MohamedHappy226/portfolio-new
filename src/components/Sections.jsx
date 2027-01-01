@@ -274,7 +274,7 @@ export function ProjectGrid() {
   );
 }
 
-/* ---------------- 05 services ---------------- */
+/* ---------------- 06 services ---------------- */
 const ICONS = { chip: FiCpu, cogs: FiSettings, robot: FaRobot, compass: FiCompass, bolt: FiZap, laptop: FiMonitor, server: FiServer, brain: FaBrain, agent: FiMessageCircle, bag: FiShoppingBag, doc: FiFileText };
 
 export function Services() {
@@ -313,7 +313,7 @@ export function Services() {
   );
 }
 
-/* ---------------- 06 skills pinout ---------------- */
+/* ---------------- 07 skills pinout ---------------- */
 export function Pinout() {
   const [b, setB] = useState(0);
   const [pin, setPin] = useState(0);
@@ -364,7 +364,7 @@ export function Pinout() {
   );
 }
 
-/* ---------------- 08 certificates ---------------- */
+/* ---------------- 09 certificates ---------------- */
 export function Certificates() {
   return (
     <div className="cgrid">
@@ -389,7 +389,7 @@ export function Certificates() {
   );
 }
 
-/* ---------------- 09 contact ---------------- */
+/* ---------------- 10 contact ---------------- */
 function CopyEmail() {
   const [ok, setOk] = useState(false);
   return (
@@ -461,7 +461,7 @@ export function Contact() {
   return (
     <div className="contact2 reveal">
       <div className="contact2__copy">
-        <span className="numlabel">09 / CONTACT</span>
+        <span className="numlabel">10 / CONTACT</span>
         <h2>Have a project, a role or an idea?</h2>
         <p>Tell me what you want to build — a machine, a controller, a web app or an AI agent. I usually reply within a day.</p>
         <CopyEmail />
